@@ -2,7 +2,6 @@
 
 {
   imports = [
-    ./apps.nix
     ./audio.nix
     ./boot.nix
     ./fonts.nix
