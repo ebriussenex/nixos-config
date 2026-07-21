@@ -3,7 +3,7 @@
 {
   imports = [
     ./shell
-    ./hyprland
+    ./desktop
     ./apps
   ];
 

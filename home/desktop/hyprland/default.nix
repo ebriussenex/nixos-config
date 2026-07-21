@@ -1,8 +1,11 @@
 { ... }:
 
 {
+  imports = [
+    ./plugins.nix
+  ];
   home.file.".config/hypr" = {
-    source = ./dotfiles;
+    source = ./config;
     recursive = true;
   };
 }

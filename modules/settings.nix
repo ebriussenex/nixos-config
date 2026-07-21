@@ -1,6 +1,6 @@
 { ... }:
 let
-  ghAccessToken = ./secrets/github-token.nix;
+  ghAccessToken = ./secrets/github-id.nix;
 in
 {
   nix.gc = {
@@ -15,7 +15,7 @@ in
   // (
     if builtins.pathExists ghAccessToken then
       {
-        access-tokens = [ "github.com=${(import ghAccessToken).token}" ];
+        access-tokens = [ "github.com=${(import ghAccessToken).home.token}" ];
       }
     else
       { }

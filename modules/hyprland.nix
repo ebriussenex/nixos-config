@@ -19,18 +19,4 @@
 
   security.polkit.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    waybar
-    rofi
-    dunst
-    hyprpaper
-    hyprlock
-    hypridle
-    networkmanagerapplet
-    wl-clipboard
-    grim
-    slurp
-    hyprpicker
-    quickshell
-  ];
 }

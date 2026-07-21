@@ -42,6 +42,9 @@ let
   ];
 in
 {
+  imports = [
+    ./git.nix
+  ];
   home.packages = shellTools ++ devTools ++ guiApps ++ networkTools ++ fonts;
 
   programs.firefox.enable = true;

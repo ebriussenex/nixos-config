@@ -1,2 +1,2 @@
-secrets/github-token.nix
+secrets/github-id.nix
 backup.nix
