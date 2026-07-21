@@ -19,9 +19,10 @@ let
     tree-sitter
     nodejs
     fd
-    nixfmt-rfc-style
+    nixfmt
     nixd
     neovim
+    nix-output-monitor
   ];
 
   guiApps = with pkgs; [

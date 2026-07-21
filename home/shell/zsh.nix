@@ -28,7 +28,7 @@
 
     shellAliases = {
       nixconf = "sudo chown -R zkh:users /etc/nixos && cd /etc/nixos && nvim";
-      nixapply = "cd /etc/nixos && sudo nixos-rebuild switch --flake .#zkh";
+      nixapply = "cd /etc/nixos && sudo nixos-rebuild switch --flake .#zkh |& nom";
     };
 
     oh-my-zsh = {
