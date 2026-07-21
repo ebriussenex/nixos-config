@@ -4,6 +4,7 @@
   imports = [
     ./shell
     ./hyprland
+    ./apps
   ];
 
   home.stateVersion = "26.05";

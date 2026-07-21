@@ -20,7 +20,7 @@ let
     gnumake
     tree-sitter
     nodejs
-    nixfmt-rfc-style
+    nixfmt
     nixd
     go
     opam

@@ -1,0 +1,47 @@
+{ pkgs, ... }:
+
+let
+  shellTools = with pkgs; [
+    unzip
+    ripgrep
+    zoxide
+    fzf
+    curl
+    wget
+    vim
+    tree
+    git
+  ];
+
+  devTools = with pkgs; [
+    gcc
+    gnumake
+    tree-sitter
+    nodejs
+    fd
+    nixfmt-rfc-style
+    nixd
+    neovim
+  ];
+
+  guiApps = with pkgs; [
+    ghostty
+    kitty
+    brave
+    obsidian
+    telegram-desktop
+  ];
+
+  networkTools = with pkgs; [
+    wireguard-tools
+  ];
+
+  fonts = with pkgs; [
+    iosevka
+  ];
+in
+{
+  home.packages = shellTools ++ devTools ++ guiApps ++ networkTools ++ fonts;
+
+  programs.firefox.enable = true;
+}
