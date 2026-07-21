@@ -19,7 +19,7 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
-            users.zkh = ./home.nix;
+            users.zkh = ./home;
           };
         }
       ];

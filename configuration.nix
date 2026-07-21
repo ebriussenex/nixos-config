@@ -11,15 +11,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ./modules/boot.nix
-    ./modules/networking.nix
-    ./modules/audio.nix
-    ./modules/user.nix
-    ./modules/hyprland.nix
-    ./modules/nvidia.nix
-    ./modules/apps.nix
-    ./modules/fonts.nix
-    ./modules/settings.nix
+    ./modules
   ];
   nix.settings.experimental-features = [
     "nix-command"
