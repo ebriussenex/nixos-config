@@ -23,6 +23,8 @@ let
     nixd
     neovim
     nix-output-monitor
+    sops
+    age
   ];
 
   guiApps = with pkgs; [

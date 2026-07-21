@@ -1,7 +1,4 @@
 { ... }:
-let
-  ghAccessToken = ./secrets/github-id.nix;
-in
 {
   nix.gc = {
     automatic = true;
@@ -11,13 +8,8 @@ in
 
   nix.settings = {
     auto-optimise-store = true;
-  }
-  // (
-    if builtins.pathExists ghAccessToken then
-      {
-        access-tokens = [ "github.com=${(import ghAccessToken).home.token}" ];
-      }
-    else
-      { }
-  );
+    access-tokens = [
+      "github.com=$(cat /run/secrets/github_token)"
+    ];
+  };
 }

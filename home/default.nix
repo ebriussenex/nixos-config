@@ -5,6 +5,7 @@
     ./shell
     ./desktop
     ./apps
+    ./settings
   ];
 
   home.stateVersion = "26.05";
