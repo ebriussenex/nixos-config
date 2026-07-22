@@ -28,7 +28,6 @@ let
   ];
 
   guiApps = with pkgs; [
-    ghostty
     kitty
     brave
     obsidian
@@ -46,6 +45,7 @@ in
 {
   imports = [
     ./git.nix
+    ./ghostty
   ];
   home.packages = shellTools ++ devTools ++ guiApps ++ networkTools ++ fonts;
 

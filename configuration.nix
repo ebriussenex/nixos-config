@@ -68,7 +68,6 @@
   sops.age.keyFile = "/home/zkh/.config/sops/age/keys.txt";
 
   sops.secrets.github_token = { };
-  sops.secrets.git_user_name = { };
-  sops.secrets.git_user_email = { };
+  sops.secrets.git_id = { };
 
 }
