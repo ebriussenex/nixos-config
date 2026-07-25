@@ -27,6 +27,9 @@ let
     imagemagick
     resvg
     ouch
+    bat
+    glow
+    eza
   ];
 
   devTools = with pkgs; [
@@ -56,6 +59,8 @@ let
     cargo-audit
     cargo-deny
     bacon
+    # yazi
+    ffmpegthumbnailer
   ];
 
   guiApps = with pkgs; [

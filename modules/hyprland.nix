@@ -7,6 +7,11 @@
     withUWSM = true;
   };
 
+  config.hyprland = {
+    default = [ "hyprland" ];
+    "org.freedesktop.impl.portal.FileChooser" = [ "termfilepickers" ];
+  };
+
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -18,5 +23,4 @@
   };
 
   security.polkit.enable = true;
-
 }

@@ -7,16 +7,20 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     qml-language-server = {
       url = "github:cushycush/qml-language-server";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     quickshell = {
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    xdg-desktop-portal-termfilepickers = {
+      url = "github:Guekka/xdg-desktop-portal-termfilepickers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -28,6 +32,7 @@
       sops-nix,
       qml-language-server,
       quickshell,
+      xdg-desktop-portal-termfilepickers,
       ...
     }:
     {
@@ -44,6 +49,7 @@
               users.zkh = ./home;
               sharedModules = [
                 sops-nix.homeManagerModules.sops
+                xdg-desktop-portal-termfilepickers.homeManagerModules.default
               ];
               extraSpecialArgs = {
                 inherit qml-language-server;

@@ -66,11 +66,11 @@ in
       ripgrep
       bat
       ffmpegthumbnailer
-      poppler-utils
       mediainfo
       ouch
       glow
       eza
+      poppler
     ];
   };
 }
