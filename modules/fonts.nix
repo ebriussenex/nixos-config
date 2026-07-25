@@ -6,6 +6,7 @@
     (iosevka-bin.override { variant = "SS04"; })
     noto-fonts-color-emoji
     noto-fonts-cjk-sans
+    nerd-fonts.iosevka
   ];
   fonts.enableDefaultPackages = true;
   fonts.fontconfig = {

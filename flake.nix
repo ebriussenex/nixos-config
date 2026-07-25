@@ -12,6 +12,13 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    qml-language-server = {
+      url = "github:cushycush/qml-language-server";
+    };
+    quickshell = {
+      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -19,6 +26,8 @@
       nixpkgs,
       home-manager,
       sops-nix,
+      qml-language-server,
+      quickshell,
       ...
     }:
     {
@@ -36,6 +45,10 @@
               sharedModules = [
                 sops-nix.homeManagerModules.sops
               ];
+              extraSpecialArgs = {
+                inherit qml-language-server;
+                inherit quickshell;
+              };
             };
           }
         ];

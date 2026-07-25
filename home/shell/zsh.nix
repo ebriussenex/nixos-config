@@ -27,8 +27,9 @@
     syntaxHighlighting.enable = true;
 
     shellAliases = {
-      nixconf = "sudo chown -R zkh:users /etc/nixos && cd /etc/nixos && nvim";
+      nixconf = "cd /etc/nixos && nvim";
       nixapply = "cd /etc/nixos && sudo nixos-rebuild switch --flake .#zkh --log-format internal-json -v |& nom --json";
+      nixgc = "nix-collect-garbage -d";
     };
 
     oh-my-zsh = {

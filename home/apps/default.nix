@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  qml-language-server,
+  quickshell,
+  ...
+}:
 
 let
   shellTools = with pkgs; [
@@ -10,7 +15,18 @@ let
     wget
     vim
     tree
-    git
+    jq
+    bottom
+    impala
+    wiremix
+    # yazi
+    ffmpeg
+    poppler
+    p7zip
+    unrar
+    imagemagick
+    resvg
+    ouch
   ];
 
   devTools = with pkgs; [
@@ -25,6 +41,21 @@ let
     nix-output-monitor
     sops
     age
+    qt6.qtdeclarative
+    # rust
+    rustc
+    cargo
+    rust-analyzer
+    rustfmt
+    clippy
+    lldb
+    cargo-watch
+    cargo-edit
+    cargo-expand
+    cargo-nextest
+    cargo-audit
+    cargo-deny
+    bacon
   ];
 
   guiApps = with pkgs; [
@@ -41,13 +72,20 @@ let
   fonts = with pkgs; [
     iosevka
   ];
+  flakes = [
+    qml-language-server.packages.${pkgs.stdenv.hostPlatform.system}.default
+    (quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+      withPipewire = true;
+      withHyprland = true;
+      withWayland = true;
+    })
+
+  ];
 in
 {
   imports = [
     ./git.nix
     ./ghostty
   ];
-  home.packages = shellTools ++ devTools ++ guiApps ++ networkTools ++ fonts;
-
-  programs.firefox.enable = true;
+  home.packages = shellTools ++ devTools ++ guiApps ++ networkTools ++ fonts ++ flakes;
 }

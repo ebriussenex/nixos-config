@@ -9,9 +9,4 @@
       enable = true;
     };
   };
-  home.file.".config/ghostty/config" = {
-    source = ./config;
-    force = true;
-  };
-  home.sessionVariables.TEST_GHOSTTY = "hello";
 }

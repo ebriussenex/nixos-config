@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 {
   nix.gc = {
     automatic = true;
@@ -8,8 +8,14 @@
 
   nix.settings = {
     auto-optimise-store = true;
-    access-tokens = [
-      "github.com=$(cat /run/secrets/github_token)"
-    ];
   };
+
+  sops.templates."nix-access-tokens.conf".content = ''
+    access-tokens = github.com=${config.sops.placeholder.github_token}
+  '';
+
+  nix.extraOptions = ''
+    !include ${config.sops.templates."nix-access-tokens.conf".path}
+  '';
+
 }

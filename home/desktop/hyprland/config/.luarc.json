@@ -1,7 +1,0 @@
-{
-  "workspace": {
-    "library": [
-      "/nix/store/c6md081mkfxayxglpm5mpd5w487wb8gd-hyprland-0.55.4/share/hypr/stubs"
-    ]
-  }
-}

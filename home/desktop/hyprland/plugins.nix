@@ -13,6 +13,5 @@
     grim
     slurp
     hyprpicker
-    quickshell
   ];
 }

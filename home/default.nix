@@ -6,6 +6,7 @@
     ./desktop
     ./apps
     ./settings
+    ./tui
   ];
 
   home.stateVersion = "26.05";
