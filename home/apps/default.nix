@@ -30,6 +30,8 @@ let
     bat
     glow
     eza
+    ripdrag
+    nushell
   ];
 
   devTools = with pkgs; [
@@ -65,7 +67,6 @@ let
 
   guiApps = with pkgs; [
     kitty
-    brave
     obsidian
     telegram-desktop
   ];
@@ -91,6 +92,7 @@ in
   imports = [
     ./git.nix
     ./ghostty
+    ./brave.nix
   ];
   home.packages = shellTools ++ devTools ++ guiApps ++ networkTools ++ fonts ++ flakes;
 }

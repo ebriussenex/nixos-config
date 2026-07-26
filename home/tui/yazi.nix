@@ -47,6 +47,7 @@ in
         yafg
         jump-to-char
         relative-motions
+        drag
         ## outside files
         mount
         sshfs

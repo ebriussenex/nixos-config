@@ -19,7 +19,7 @@
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    xdg-desktop-portal-termfilepickers = {
+    xdp-termfilepickers = {
       url = "github:Guekka/xdg-desktop-portal-termfilepickers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -32,7 +32,7 @@
       sops-nix,
       qml-language-server,
       quickshell,
-      xdg-desktop-portal-termfilepickers,
+      xdp-termfilepickers,
       ...
     }:
     {
@@ -49,11 +49,12 @@
               users.zkh = ./home;
               sharedModules = [
                 sops-nix.homeManagerModules.sops
-                xdg-desktop-portal-termfilepickers.homeManagerModules.default
+                xdp-termfilepickers.homeManagerModules.default
               ];
               extraSpecialArgs = {
                 inherit qml-language-server;
                 inherit quickshell;
+                inherit xdp-termfilepickers;
               };
             };
           }

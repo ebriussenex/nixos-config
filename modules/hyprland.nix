@@ -7,11 +7,6 @@
     withUWSM = true;
   };
 
-  config.hyprland = {
-    default = [ "hyprland" ];
-    "org.freedesktop.impl.portal.FileChooser" = [ "termfilepickers" ];
-  };
-
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -20,7 +15,15 @@
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
+    config.hyprland = {
+      default = [ "hyprland" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "termfilepickers" ];
+      "org.freedesktop.impl.portal.GlobalShortcuts" = [ "hyprland" ];
+      "org.freedesktop.impl.portal.ScreenCast" = [ "hyprland" ];
+      "org.freedesktop.impl.portal.Settings" = [ "hyprland" ];
+    };
   };
 
   security.polkit.enable = true;
+
 }

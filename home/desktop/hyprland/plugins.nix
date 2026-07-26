@@ -13,5 +13,7 @@
     grim
     slurp
     hyprpicker
+    libnotify
+    hyprshot
   ];
 }
