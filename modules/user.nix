@@ -8,6 +8,8 @@
       "networkmanager"
       "video"
       "input"
+      "audio"
+      "bluetooth"
     ];
     packages = with pkgs; [ tree ];
     shell = pkgs.zsh;

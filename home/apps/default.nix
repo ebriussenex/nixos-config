@@ -46,6 +46,7 @@ let
     nix-output-monitor
     sops
     age
+    # quickshell
     qt6.qtdeclarative
     # rust
     rustc
@@ -69,6 +70,7 @@ let
     kitty
     obsidian
     telegram-desktop
+    bluetui
   ];
 
   networkTools = with pkgs; [
