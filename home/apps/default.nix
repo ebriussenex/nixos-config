@@ -32,6 +32,10 @@ let
     eza
     ripdrag
     nushell
+    fastfetch
+    kdePackages.qttools
+    dig
+    tcpdump
   ];
 
   devTools = with pkgs; [
@@ -64,6 +68,12 @@ let
     bacon
     # yazi
     ffmpegthumbnailer
+    (python3.withPackages (ps: [
+      ps.dbus-python
+      ps.pygobject3
+    ]))
+    # xdg
+    xdg-desktop-portal-gtk
   ];
 
   guiApps = with pkgs; [
@@ -71,6 +81,10 @@ let
     obsidian
     telegram-desktop
     bluetui
+    element-desktop
+    keepassxc
+    anki
+    kdePackages.okular
   ];
 
   networkTools = with pkgs; [
@@ -79,6 +93,12 @@ let
 
   fonts = with pkgs; [
     iosevka
+  ];
+  desktop = with pkgs; [
+    # (swaynotificationcenter.overrideAttrs (old: {
+    #   buildInputs = old.buildInputs ++ [ pkgs.pantheon.granite7 ];
+    # }))
+    papirus-icon-theme
   ];
   flakes = [
     qml-language-server.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -96,5 +116,5 @@ in
     ./ghostty
     ./brave.nix
   ];
-  home.packages = shellTools ++ devTools ++ guiApps ++ networkTools ++ fonts ++ flakes;
+  home.packages = shellTools ++ devTools ++ desktop ++ guiApps ++ networkTools ++ fonts ++ flakes;
 }

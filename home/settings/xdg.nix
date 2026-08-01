@@ -7,6 +7,7 @@
       "inode/directory" = [ "yazi.desktop" ];
       "x-scheme-handler/tg" = [ "org.telegram.desktop.desktop" ];
       "x-scheme-handler/tonsite" = [ "org.telegram.desktop.desktop" ];
+      "application/pdf" = [ "org.kde.okular.desktop" ];
     };
     associations.added = {
       "x-scheme-handler/tg" = [ "org.telegram.desktop.desktop" ];
