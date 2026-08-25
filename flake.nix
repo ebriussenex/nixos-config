@@ -23,6 +23,26 @@
       url = "github:Guekka/xdg-desktop-portal-termfilepickers";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    claude-code = {
+      url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    rustowl = {
+      url = "github:nix-community/rustowl-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    elephant = {
+      url = "github:abenz1267/elephant";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    walker = {
+      url = "github:abenz1267/walker";
+      inputs.elephant.follows = "elephant";
+    };
+    hyprqt6engine = {
+      url = "github:hyprwm/hyprqt6engine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -33,6 +53,10 @@
       qml-language-server,
       quickshell,
       xdp-termfilepickers,
+      claude-code,
+      rustowl,
+      walker,
+      hyprqt6engine,
       ...
     }:
     {
@@ -43,6 +67,7 @@
           sops-nix.nixosModules.sops
           home-manager.nixosModules.default
           {
+            nixpkgs.overlays = [ claude-code.overlays.default ];
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
@@ -55,6 +80,9 @@
                 inherit qml-language-server;
                 inherit quickshell;
                 inherit xdp-termfilepickers;
+                inherit rustowl;
+                inherit walker;
+                inherit hyprqt6engine;
               };
             };
           }

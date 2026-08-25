@@ -1,4 +1,6 @@
 gosuslugi.ru
+esia.gosuslugi.ru
+lk.gosuslugi.ru
 ozon.ru
 market.yandex.ru
 avito.ru
@@ -39,3 +41,8 @@ vshark.ttk.ru
 widevine-proxy.ott.yandex.ru
 xn--90aijkdmaud0d.xn--p1ai
 yandex.net
+teremok.ru
+payment.mts.ru
+gu-st.ru
+tbank.ru
+alfabank.ru

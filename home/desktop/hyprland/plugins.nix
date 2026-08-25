@@ -15,5 +15,7 @@
     hyprpicker
     libnotify
     hyprshot
+    hyprcursor
+    xcur2png
   ];
 }

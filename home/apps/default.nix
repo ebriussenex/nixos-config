@@ -2,6 +2,8 @@
   pkgs,
   qml-language-server,
   quickshell,
+  rustowl,
+  hyprqt6engine,
   ...
 }:
 
@@ -36,6 +38,9 @@ let
     kdePackages.qttools
     dig
     tcpdump
+    claude-code
+    xh
+    starship
   ];
 
   devTools = with pkgs; [
@@ -59,6 +64,7 @@ let
     rustfmt
     clippy
     lldb
+    vscode-extensions.vadimcn.vscode-lldb
     cargo-watch
     cargo-edit
     cargo-expand
@@ -66,14 +72,7 @@ let
     cargo-audit
     cargo-deny
     bacon
-    # yazi
-    ffmpegthumbnailer
-    (python3.withPackages (ps: [
-      ps.dbus-python
-      ps.pygobject3
-    ]))
-    # xdg
-    xdg-desktop-portal-gtk
+    taplo
   ];
 
   guiApps = with pkgs; [
@@ -85,6 +84,14 @@ let
     keepassxc
     anki
     kdePackages.okular
+    spotify
+    vesktop
+    # yazi
+    ffmpegthumbnailer
+    (python3.withPackages (ps: [
+      ps.dbus-python
+      ps.pygobject3
+    ]))
   ];
 
   networkTools = with pkgs; [
@@ -95,10 +102,10 @@ let
     iosevka
   ];
   desktop = with pkgs; [
-    # (swaynotificationcenter.overrideAttrs (old: {
-    #   buildInputs = old.buildInputs ++ [ pkgs.pantheon.granite7 ];
-    # }))
     papirus-icon-theme
+    bibata-cursors
+    # xdg
+    xdg-desktop-portal-gtk
   ];
   flakes = [
     qml-language-server.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -107,7 +114,11 @@ let
       withHyprland = true;
       withWayland = true;
     })
-
+    rustowl.packages.${pkgs.stdenv.hostPlatform.system}.default
+    hyprqt6engine.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+  customPkgs = [
+    (import ../../pkgs/default.nix { inherit pkgs; })
   ];
 in
 {
@@ -116,5 +127,6 @@ in
     ./ghostty
     ./brave.nix
   ];
-  home.packages = shellTools ++ devTools ++ desktop ++ guiApps ++ networkTools ++ fonts ++ flakes;
+  home.packages =
+    shellTools ++ devTools ++ desktop ++ guiApps ++ networkTools ++ fonts ++ flakes ++ customPkgs;
 }

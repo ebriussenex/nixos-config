@@ -13,6 +13,7 @@
   environment.systemPackages = with pkgs; [
     pavucontrol
     pamixer
+    pulseaudio
     bluez
     bluez-tools
   ];

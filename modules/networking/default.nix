@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  config,
   ...
 }:
 let
@@ -39,6 +38,10 @@ let
       pkgs.nftables
       pkgs.gawk
       pkgs.gnugrep
+      pkgs.wireguard-tools
+      pkgs.coreutils
+      pkgs.systemd
+      pkgs.gnused
     ];
     text = builtins.readFile ./bypass-sync.sh;
   };
@@ -60,7 +63,6 @@ let
     };
 
     systemd.services."wg-quick-${name}" = {
-      unitConfig.ConditionPathExists = "!/sys/class/net/${name}";
       serviceConfig.ExecStartPost = "${wgUp}/bin/wg-up ${name}";
       preStop = "${wgDown}/bin/wg-down ${name}";
     };
@@ -130,6 +132,7 @@ in
       "network-online.target"
       "dnsmasq.service"
     ];
+    wants = [ "network-online.target" ];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = "${bypassSync}/bin/bypass-sync";

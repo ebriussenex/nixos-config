@@ -1,9 +1,17 @@
 { pkgs, ... }:
-
+let
+  hyprlandStubsPath = "${pkgs.hyprland}/share/hypr/stubs";
+in
 {
   imports = [
     ./plugins.nix
   ];
+
+  home.file.".config/hypr/.luarc.json" = {
+    text = builtins.toJSON {
+      workspace.library = [ hyprlandStubsPath ];
+    };
+  };
 
   xdg.portal = {
     enable = true;
