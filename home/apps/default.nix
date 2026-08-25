@@ -117,9 +117,7 @@ let
     rustowl.packages.${pkgs.stdenv.hostPlatform.system}.default
     hyprqt6engine.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
-  customPkgs = [
-    (import ../../pkgs/default.nix { inherit pkgs; })
-  ];
+  customPkgs = builtins.attrValues (import ../../pkgs/default.nix { inherit pkgs; });
 in
 {
   imports = [
